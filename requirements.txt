@@ -1,0 +1,61 @@
+# Core FastAPI Framework
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Image Processing
+opencv-python>=4.5.0
+opencv-contrib-python>=4.5.0
+numpy>=1.19.0
+Pillow>=8.0.0
+
+# PDF Processing
+pdf2image
+pymupdf
+
+# Database
+motor
+beanie
+pydantic
+pydantic-settings
+
+# OCR and Deskewing
+pytesseract>=0.3.8
+deskew
+
+# Utilities
+scikit-image>=0.18.0
+python-dotenv
+aiofiles
+
+# ============================================
+# AI-Enhanced Features (Optional)
+# ============================================
+
+# For AI Orientation Detection & AI Deblurring
+# Uncomment to enable:
+# torch>=1.9.0
+# torchvision>=0.10.0
+
+# For Real-ESRGAN/BSRGAN Super-Resolution
+# Uncomment to enable:
+# realesrgan>=0.2.5.0
+# basicsr>=1.4.2
+# facexlib>=0.2.5
+# gfpgan>=1.3.5
+
+# Note: AI features will gracefully fallback to traditional methods
+# if these dependencies are not installed.
+
+# Installation commands:
+# -----------------------
+# Basic (traditional pipeline):
+#   pip install -r requirements.txt
+#
+# With AI features:
+#   pip install -r requirements.txt
+#   pip install torch torchvision
+#   pip install realesrgan basicsr
+#
+# GPU acceleration (optional):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118

@@ -1,0 +1,42 @@
+[
+    {
+        "step": "derasterize",
+        "params": {
+            "remove_watermark": true,
+            "remove_gridlines": true,
+            "remove_stamps": true
+        }
+    },
+    {
+        "step": "orientation",
+        "params": {
+            "max_skew": 90.0
+        }
+    },
+    {
+        "step": "denoise",
+        "params": {
+            "method": "bilateral",
+            "kernel_size": 3
+        }
+    },
+    {
+        "step": "enhance",
+        "params": {
+            "sharpen": true,
+            "contrast": true,
+            "sharpening_method": "unsharp_mask",
+            "amount": 2.0,
+            "clip_limit": 3.0,
+            "tile_grid_size": [8, 8]
+        }
+    },
+    {
+        "step": "binarize",
+        "params": {
+            "method": "adaptive",
+            "block_size": 21,
+            "C": 10
+        }
+    }
+]

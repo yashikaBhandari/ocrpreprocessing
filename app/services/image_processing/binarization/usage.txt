@@ -1,0 +1,14 @@
+from binarization.builder import BinarizationBuilder
+import cv2
+
+config = {
+    "method": "adaptive",
+    "block_size": 21,
+    "C": 10
+}
+
+binarizer = BinarizationBuilder.from_config(config)
+
+image = cv2.imread("sample.png")
+binary_image = binarizer.apply(image, config)
+cv2.imwrite("binary_output.png", binary_image)

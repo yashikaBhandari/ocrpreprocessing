@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+**/__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+
+# Uploaded / processed data
+uploaded/
+processed/
+preprocess_storage/
+storage/
+
+# Environment settings
+.env
+*.env
+
+# Editor / IDE configs
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Testing / coverage
+.pytest_cache/
+.coverage*
+htmlcov/
+
+# Alembic migrations (optional)
+alembic/versions/
+
+# Build artifacts
+*.egg-info/
+dist/
+build/

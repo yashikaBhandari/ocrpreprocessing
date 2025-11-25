@@ -1,0 +1,14 @@
+from derasterization.builder import DerasterizerBuilder
+import cv2
+
+config = {
+    "remove_watermark": True,
+    "remove_gridlines": False,
+    "remove_stamps": True
+}
+
+image = cv2.imread("scanned_doc.jpg")
+derasterizer = DerasterizerBuilder.from_config(config)
+result = derasterizer.apply(image, {})
+
+cv2.imwrite("cleaned_output.jpg", result)

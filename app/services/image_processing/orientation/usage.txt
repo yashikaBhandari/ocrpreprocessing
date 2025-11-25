@@ -1,0 +1,17 @@
+import cv2
+from orientation.builder import OrientationBuilder
+from orientation.utils import configure_tesseract
+
+configure_tesseract()  # Only once
+
+config = {
+    "apply_rotation": True,
+    "apply_deskew": True,
+    "max_skew": 90.0
+}
+
+image = cv2.imread("scanned_doc.jpg")
+processor = OrientationBuilder.from_config(config)
+output = processor.apply(image, config)
+
+cv2.imwrite("oriented_deskewed.jpg", output)

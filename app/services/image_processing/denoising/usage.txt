@@ -1,0 +1,14 @@
+from denoising.builder import DenoiseBuilder
+import cv2
+
+config = {
+    "method": "bilateral",
+    "kernel_size": 9,
+    "sigma_color": 75,
+    "sigma_space": 75
+}
+
+image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
+denoiser = DenoiseBuilder.from_config(config)
+output = denoiser.apply(image, config)
+cv2.imwrite("denoised.png", output)

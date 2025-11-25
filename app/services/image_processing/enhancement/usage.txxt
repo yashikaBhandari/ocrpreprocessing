@@ -1,0 +1,19 @@
+import cv2
+from enhancement.builder import EnhancementBuilder
+
+image = cv2.imread("input.jpg")
+
+params = {
+    "amount": 1.5,
+    "kernel_size": 5,
+    "clip_limit": 2.0,
+    "tile_grid_size": (8, 8),
+    "apply_contrast": True,
+    "apply_sharpen": True,
+    "sharpening_method": "laplacian"
+}
+
+enhancer = EnhancementBuilder.from_config(params)
+output = enhancer.apply(image, params)
+
+cv2.imwrite("enhanced_output.jpg", output)
